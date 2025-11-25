@@ -3,6 +3,7 @@ package com.ares.SpringSecEx.controller;
 import com.ares.SpringSecEx.model.User;
 import com.ares.SpringSecEx.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -21,8 +22,12 @@ public class UserController {
     // }
 
     @PostMapping("/register")
-    public User getUser(@RequestBody User user) {
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+    public User register(@RequestBody User user) {
         return userService.register(user);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<String> login(@RequestBody User user) {
+        return userService.login(user);
     }
 }
